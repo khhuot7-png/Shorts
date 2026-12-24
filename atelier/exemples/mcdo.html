@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas><script src="lib.js"></script><script>
+FONT='Archivo Black';
+const P={sky:'#8ED6FF',navy:'#14204A',white:'#FFFFFF',pink:'#FF6F91',tan:'#FFB86B',blue:'#2F6BFF',red:'#F0402F',gold:'#FFCB2E',grass:'#5CC98A',grassD:'#3FA56C',grassL:'#86E0AA',lil:'#C9B8FF'};
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(cl(k<0?v*(1+k):v+(255-v)*k,0,255));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+// projection isométrique
+let U=60,OX=540,OY=1150;const I=(a,b,z)=>[OX+(a-b)*U*.866,OY+(a+b)*U*.5-z*U];
+const poly=(pts,f)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fillStyle=f;x.fill()};
+function box(a,b,z,w,d,h,col,o={}){const t=o.top||shade(col,.28),l=o.l||col,r=o.r||shade(col,-.24);
+ poly([I(a,b+d,z),I(a+w,b+d,z),I(a+w,b+d,z+h),I(a,b+d,z+h)],l);poly([I(a+w,b,z),I(a+w,b+d,z),I(a+w,b+d,z+h),I(a+w,b,z+h)],r);poly([I(a,b,z+h),I(a+w,b,z+h),I(a+w,b+d,z+h),I(a,b+d,z+h)],t)}
+const quadL=(a,b,z,w,h,f)=>poly([I(a,b,z),I(a+w,b,z),I(a+w,b,z+h),I(a,b,z+h)],f),quadR=(a,b,z,d,h,f)=>poly([I(a,b,z),I(a,b+d,z),I(a,b+d,z+h),I(a,b,z+h)],f);
+const shadow=(a,b,w,d,s=.16)=>poly([I(a,b,0),I(a+w,b,0),I(a+w,b+d,0),I(a,b+d,0)],`rgba(20,32,74,${s})`);
+function burger(px,py,s,rot=0){at(px,py,rot,s,()=>{const e=(y,w,h,c1,r)=>{x.fillStyle=c1;rr(-w/2,y,w,h,r);x.fill()};
+ e(44,250,56,'#E08B3A',[10,10,34,34]);e(44,250,16,'#F6B063',6);e(12,274,40,'#7A3B22',18);e(12,274,12,'#97502F',8);
+ x.fillStyle='#FFCB2E';x.beginPath();x.moveTo(-132,2);x.lineTo(132,2);x.lineTo(96,18);x.lineTo(54,42);x.lineTo(18,18);x.lineTo(-46,18);x.lineTo(-84,38);x.lineTo(-118,16);x.closePath();x.fill();
+ x.fillStyle='#46C06C';x.beginPath();x.moveTo(-140,-10);for(let i=0;i<=14;i++)x.lineTo(-140+i*20,i%2?14:0);x.lineTo(140,-14);x.lineTo(-140,-14);x.fill();
+ x.fillStyle='#EB9A45';x.beginPath();x.moveTo(-134,-14);x.bezierCurveTo(-134,-126,134,-126,134,-14);x.closePath();x.fill();x.fillStyle='#F9BE77';x.beginPath();x.moveTo(-112,-34);x.bezierCurveTo(-96,-100,-10,-104,20,-98);x.bezierCurveTo(-40,-88,-84,-70,-96,-30);x.closePath();x.fill();
+ x.fillStyle='#FFF0D0';for(const[a,b]of[[-50,-66],[-8,-78],[38,-70],[74,-50],[14,-48],[-26,-42]]){x.beginPath();x.ellipse(a,b,9,5,.4,0,7);x.fill()}})}
+// restaurant générique, parties séparables : terrain, murs, équipement
+function land(z=0,col=P.grass,o={}){box(-3.2,-3.2,z-.9,6.4,6.4,.9,o.dirt||'#C98B5A',{top:col,l:o.dirt||'#C98B5A',r:shade(o.dirt||'#C98B5A',-.22)});
+ poly([I(-3.2,-3.2,z),I(3.2,-3.2,z),I(3.2,3.2,z),I(-3.2,3.2,z)],col);if(o.plain)return;poly([I(-3.2,2.0,z),I(3.2,2.0,z),I(3.2,2.9,z),I(-3.2,2.9,z)],'#5B6485');for(let i=0;i<5;i++)poly([I(-2.9+i*1.3,2.4,z),I(-2.3+i*1.3,2.4,z),I(-2.3+i*1.3,2.5,z),I(-2.9+i*1.3,2.5,z)],'#fff')}
+function walls(z=0,col='#FFF4E2',roof=P.red){box(-2.2,-2.2,z,4.4,3.6,1.7,col);quadL(-2.0,1.4,z+.35,1.5,.95,'#9ADFFF');quadL(-2.0,1.4,z+.35,.5,.95,'#C8F0FF');quadL(-.2,1.4,z,.8,1.3,'#3B4A7A');quadL(.9,1.4,z+.35,1.1,.95,'#9ADFFF');quadR(2.2,-1.7,z+.35,1.2,.95,'#6FBFE6');quadR(2.2,-.1,z+.35,1.2,.95,'#6FBFE6');
+ box(-2.4,-2.4,z+1.7,4.8,4.0,.5,roof)}
+function gear(z=0){for(let i=0;i<8;i++){const a=-2.2+i*.55;poly([I(a,1.4,z+1.62),I(a+.55,1.4,z+1.62),I(a+.55,2.0,z+1.3),I(a,2.0,z+1.3)],i%2?P.red:'#fff')}
+ box(-1.6,-1.6,z+2.2,.9,.9,.45,'#B9C3DA');const p=I(.6,-.4,z+2.3);x.fillStyle=P.navy;x.fillRect(p[0]-U*.07,p[1]-U*1.2,U*.14,U*1.2);burger(p[0],p[1]-U*1.75,U/125)}
+const resto=(z=0,o)=>{land(z,o?.g,o);walls(z,o?.w,o?.r);gear(z)};
+function sun(y,cc){x.fillStyle=cc;x.beginPath();x.arc(860,y,150,0,7);x.fill()}
+function cloud(px,py,s,col='#fff'){x.fillStyle=col;x.beginPath();x.arc(px,py,46*s,0,7);x.arc(px+58*s,py-26*s,60*s,0,7);x.arc(px+126*s,py,48*s,0,7);x.rect(px,py,126*s,48*s);x.fill();}
+function bg(col,t,cl2){x.fillStyle=col;x.fillRect(0,0,W,H);if(cl2)for(const[a,b,s,v]of[[80,820,1,18],[760,760,.8,26],[420,1590,1.15,14],[-160,1480,.9,22]])cloud((a+t*v+300)%1500-250,b,s,cl2)}
+// bandeau de texte : ligne claire sur pavé, arrivée par glissement
+function cap(t,t0,t1,lines,o={}){if(t<t0||t>=t1)return;const lt=t-t0;let y=o.y||236;lines.forEach((l,i)=>{const L=Array.isArray(l)?l:[l];const txt=L[0],bgc=L[1]||P.white,fg=L[2]||P.navy;let size=o.size||92;x.font=`${size}px "Archivo Black"`;let w=x.measureText(txt).width;if(w>850){size*=850/w;x.font=`${size}px "Archivo Black"`;w=x.measureText(txt).width}
+  const k=o.now?1:oC(pr(lt,i*.16,i*.16+.32)),h=size*1.32;if(k>0){x.save();x.beginPath();x.rect(64,y-4,(w+56)*k,h+8);x.clip();x.fillStyle=bgc;rr(64,y,w+52,h,14);x.fill();T(txt,90,y+size*1.0+(1-k)*30,size,fg);x.restore()}y+=h+12})}
+const foot=(s,col=P.navy)=>T(s,70,1585,38,col,{f:'Poppins',w:'500',max:860});
+function coin(px,py,s=1,sq=1){at(px,py,0,s,()=>{x.scale(sq,1);x.fillStyle='#D99A12';x.beginPath();x.ellipse(0,7,40,40,0,0,7);x.fill();x.fillStyle=P.gold;x.beginPath();x.arc(0,0,40,0,7);x.fill();x.strokeStyle='#E5A91A';x.lineWidth=5;x.beginPath();x.arc(0,0,30,0,7);x.stroke();T('$',0,17,46,'#B87A05',{a:'center'})})}
+const SC=[0,6,14.5,24,32.5,42.5,53,60];const S=[
+t=>{bg(P.sky,t,'#CBEDFF');U=88;OX=540;OY=1190;const up=oB(pr(t,2.3,3.0)),b=1+.05*Math.exp(-t*5)*Math.cos(t*20);U*=b;
+ // sous le resto : la terre se soulève et montre l'or
+ if(up>0){for(let i=0;i<34;i++){const a=((i*47)%60)/10-3,c2=((i*31)%60)/10-3,k=pr(t,2.3+i*.012,2.9+i*.012);const p=I(a,c2,-1.0+((i%4)*.22)*k);if(k>0)coin(p[0],p[1]+40,1.15)}}
+ resto(lerp(0,1.35,up)+(t>3.5?Math.sin(t*3)*.05:0));
+ cap(t,0,2.3,[['McDONALD\'S'],['ENCAISSE PLUS',P.navy,P.white]],{now:1,size:112});cap(t,2.3,9,[['DE LOYERS',P.gold],['QUE DE BURGERS',P.navy,P.white]],{size:112});
+ if(t>3.4)foot('Loyers des franchisés / ventes de ses propres restos, 2025')},
+t=>{bg(P.lil,t,'#DDD2FF');const n=oC(pr(t,.2,2.6))*100,flip=pr(t,4.0,5.8);U=52;OX=540;OY=1050;
+ for(let r=0;r<10;r++)for(let q=0;q<10;q++){const id=r*10+q,ord=(r+q)*5;if(ord>n)continue;const own=[27,44,58,63,71].includes(id),k=pr(flip,(r+q)/24,(r+q)/24+.22),hop=Math.sin(k*Math.PI)*.8,cc=k>.5&&!own?P.blue:P.red,z=hop,a=q*1.55-7.6,b=r*1.55-7.6;
+  box(a,b,z-.12,1.3,1.3,.12,P.grass);box(a+.22,b+.18,z,.86,.78,.5,'#FFF4E2');box(a+.16,b+.12,z+.5,.98,.92,.2,cc);if(own&&flip>.9){const p=I(a+.65,b+.6,z+.8);burger(p[0],p[1]-22+Math.sin(t*5+id)*5,.24)}}
+ cap(t,.1,3.9,[['PLUS DE 45 000'],['RESTOS DANS LE MONDE',P.navy,P.white]],{size:100});cap(t,3.9,20,[['95 % SONT TENUS',P.blue,P.white],['PAR DES FRANCHISÉS']],{size:100});
+ if(t>6)foot('100 restos : 95 aux franchisés, 5 à McDonald\'s')},
+t=>{bg(P.tan,t,'#FFD3A0');U=62;OX=372;OY=1270;const e=iO(pr(t,.6,1.7)),z1=e*2.1,z2=e*4.0;
+ land(0);shadow(-2.2,-2.2,4.4,3.6,.18*(1));const hi=(i)=>t>2.2+i*2.0;
+ walls(z1);gear(z2);
+ const tag=(i,yy,a,b,col,fg)=>{const k=oB(pr(t,2.2+i*2.0,2.55+i*2.0));if(k<=0)return;at(812,yy,0,k,()=>{x.fillStyle=col;rr(-205,-72,410,144,20);x.fill();T(a,0,-10,54,fg,{a:'center',max:370});T(b,0,46,42,fg,{a:'center',f:'Poppins',w:'700',max:370})})};
+ tag(0,850,'CUISINE, ENSEIGNE','le franchisé paie',P.blue,P.white);tag(1,1075,'LES MURS','souvent McDo',P.gold,P.navy);tag(2,1300,'LE TERRAIN','souvent McDo',P.gold,P.navy);
+ cap(t,.1,4.0,[['OUVRE UN RESTO'],['EN TROIS MORCEAUX',P.navy,P.white]],{size:96});cap(t,4.0,20,[['McDO TIENT'],['CE QUI NE BOUGE PAS',P.navy,P.white]],{size:96});
+ if(t>6.8)foot('En propriété ou en bail longue durée, en franchise classique')},
+t=>{bg('#FF8FA8',t,'#FFB4C5');U=42;OX=280;OY=1330;resto(0);OX=770;OY=970;U=50;box(-2.6,-2.6,-.7,5.2,5.2,.7,'#8A93B8',{top:'#C7CEE6'});box(-1.4,-1.4,0,2.8,2.8,5.0,P.navy,{top:'#4456A0',l:'#22306B',r:'#141D49'});
+ for(let r=0;r<6;r++)for(let q=0;q<3;q++){const on=Math.sin(r*7+q*13+Math.floor(t*2))>-.35;quadL(-1.1+q*.85,1.4,.5+r*.75,.5,.42,on?P.gold:'#33427F');quadR(1.4,-1.1+q*.85,.5+r*.75,.5,.42,on?'#E0AC1F':'#2A3770')}
+ for(let i=0;i<9;i++){const per=2.4,u=((t-.6+i*per/9)%per)/per;if(t<.6+i*.05)continue;const px=lerp(290,770,u),py=lerp(1150,720,u)-Math.sin(u*Math.PI)*210;coin(px,py,.95,Math.abs(Math.cos(t*4+i)))}
+ cap(t,.1,4.2,[['EN ÉCHANGE,'],['LE FRANCHISÉ PAIE',P.navy,P.white]],{size:100});cap(t,4.2,20,[['UN LOYER',P.gold],['+ UNE PART DES VENTES',P.navy,P.white]],{size:100});
+ T('FRANCHISÉ',280,1562,48,P.navy,{a:'center'});T('McDONALD\'S',770,1216,48,P.navy,{a:'center'})},
+t=>{bg(P.sky,t,'#CBEDFF');U=62;OX=500;OY=1300;const D=[['LOYERS',10.442,P.gold,'10,4'],['SES RESTOS',9.690,P.red,'9,7'],['% DES VENTES',6.018,P.blue,'6,0']];x.fillStyle='#A9DEFF';x.beginPath();x.ellipse(500,1318,520,120,0,0,7);x.fill();
+ const ord=[1,0,2];[2.6,.7,4.6].forEach(()=>{});const st=[2.6,.7,4.8];const bars=[[0,0],[-2.95,1],[2.95,2]];
+ for(const[a,i]of[bars[1],bars[0],bars[2]]){const k=oB(pr(t,st[i],st[i]+.7)),h=D[i][1]*.72*cl(k,0,1.1);if(k<=0)continue;const B=-a-1.15,A=a-1.15;shadow(A+.25,B+.25,2.4,2.4,.14);box(A,B,0,2.3,2.3,h,D[i][2]);const p=I(a,-a,h);T(D[i][3],p[0],p[1]-120,112,P.navy,{a:'center'});T('Md$',p[0],p[1]-76,44,P.navy,{a:'center'});const q=I(a,-a,0);T(D[i][0],q[0],q[1]+142,42,P.navy,{a:'center',max:300})}
+ cap(t,.1,2.5,[['SES PROPRES RESTOS'],['VENDENT POUR 9,7 Md$',P.red,P.white]],{size:92});cap(t,2.5,20,[['LES LOYERS',P.gold],['PASSENT DEVANT',P.navy,P.white]],{size:108});if(t>5)foot('Exercice 2025, en milliards de dollars')},
+t=>{const two=t>5;bg(two?P.lil:P.pink,t,two?'#DDD2FF':'#FF93AD');U=66;OX=540;OY=1010;const keep=two?84:15,t1=two?5.2:.3,col=two?P.gold:P.red,lost=pr(t,t1+1.2,t1+3);
+ for(let z=0;z<4;z++)for(let r=0;r<5;r++)for(let q=0;q<5;q++){const id=z*25+r*5+q,k=pr(t,t1+id*.006,t1+id*.006+.25);if(k<=0)continue;const dead=id>=keep,u=dead?pr(lost,(id-keep)/(100-keep)*.7,(id-keep)/(100-keep)*.7+.3):0;if(u>=1)continue;const dir=id%2?1:-1;x.save();x.globalAlpha=1-u*u;box(q*1.05-2.6+u*dir*4,r*1.05-2.6-u*dir*4,z*1.05+(1-oC(k))*7-u*2-1,.98,.98,.98,dead&&u>0?'#A7AECB':col);x.restore()}
+ if(lost>=.98){const k=oB(pr(t,t1+3,t1+3.35));at(540,1440,0,k,()=>{x.fillStyle=P.white;rr(-300,-104,600,176,30);x.fill();T('RESTE '+keep+' $',0,30,120,P.navy,{a:'center',max:540})})}
+ cap(t,.1,5,[['100 $ DE BURGERS'],['VENDUS CHEZ LUI',P.navy,P.white]],{size:104});cap(t,5,20,[['100 $ VERSÉS',P.gold],['PAR UN FRANCHISÉ',P.navy,P.white]],{size:104});foot('Avant frais de siège et impôts, exercice 2025')},
+t=>{bg(P.grass,t,'#86E0AA');U=84;OX=540;OY=1240;const k=oC(pr(t,3.2,3.9));land(0,k>0?P.gold:P.grassL,{plain:1,dirt:k>.5?'#C98A12':'#C98B5A'});for(let i=0;i<26;i++){const a=-2.9+((i*37)%58)/10,b=-2.9+((i*23)%58)/10,q=pr(k,i/40,i/40+.35);if(q>0&&(a<-2.3||b<-2.3||b>1.7||a>2.4)){const p=I(a,b,0);coin(p[0],p[1]-oB(q)*10,.62)}}
+ walls(0);gear(0);cap(t,.1,3.1,[['LE BURGER'],['ATTIRE LE CLIENT',P.navy,P.white]],{size:108});cap(t,3.1,20,[['LE TERRAIN',P.gold],['ENCAISSE',P.navy,P.white]],{size:124})},
+t=>{x.fillStyle=P.red;x.fillRect(0,0,W,H);x.fillStyle=P.gold;x.beginPath();x.moveTo(0,1190);x.lineTo(W,950);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+ const k=oB(pr(t,.5,.9)),q=oB(pr(t,1.1,1.5));if(k>0)burger(470,815+Math.sin(t*3)*8,1.65*k,-.08);if(q>0){U=44*q;OX=600;OY=1240+Math.sin(t*3+2)*8;land(0,P.grassL,{plain:1});const p=I(0,0,0);x.fillStyle=P.navy;x.fillRect(p[0]-7,p[1]-150*q,14,150*q);x.fillStyle=P.white;rr(p[0]-120*q,p[1]-232*q,240*q,112*q,12);x.fill();T('À LOUER',p[0],p[1]-158*q,46*q,P.navy,{a:'center'})}
+ T('A',80,930,170,P.white);T('B',885,1330,170,P.navy);
+ cap(t,0,20,[['TU VENDS LE BURGER'],['OU TU LOUES LE TERRAIN ?',P.navy,P.white]],{size:92});const z=oB(pr(t,2,2.3));if(z>0)at(500,1470,0,z,()=>{x.fillStyle=P.navy;rr(-410,-62,820,112,56);x.fill();T('A OU B EN COMMENTAIRE ?',0,17,48,P.white,{a:'center'})});T('@cashe.co  ·  source : rapport annuel McDonald\'s 2025',500,1590,34,P.navy,{f:'Poppins',w:'500',a:'center'})}
+];
+const D=run(S,SC,{d:.42,f:(a,b,k)=>{const e=iO(k);x.save();x.translate(0,-H*e);a();x.restore();x.save();x.translate(0,H*(1-e));x.beginPath();x.rect(0,0,W,H);x.clip();b();x.restore()}});
+window.frame=t=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;D(t);return c.toDataURL('image/jpeg',.93).slice(23)};
+window.ready=Promise.all(['80px "Archivo Black"','500 30px Poppins','700 30px Poppins'].map(f=>document.fonts.load(f)));
+</script>
