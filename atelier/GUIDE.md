@@ -29,6 +29,8 @@ Chaîne TikTok @cashe.co, en français. Chaque épisode montre où une marque co
 - Écris voix/NOM.json : pour chaque scène, début, fin et phrase dite. Compte environ 2,5 mots par seconde.
 - Les prises (01.mp3, 02.mp3...) viennent d'un outil de synthèse vocale relié par le propriétaire, ou de sa propre voix. Garde la même voix d'un épisode à l'autre. N'imite jamais la voix d'une personne connue.
 - `python3 voix.py voix/NOM.json DOSSIER_VOIX video.mp4 sortie.mp4` cale les prises et baisse la musique dessous.
+- Voix de la chaîne : Tristan (ElevenLabs, voice_id hv6gVog5LgtIUX88Nmq8, modèle eleven_v4), une seule prise. Un épisode coûte environ 1 000 crédits.
+- Si les fichiers ElevenLabs ne se téléchargent pas ici, tout se fait chez ElevenLabs : creative_create_flow, creative_attach_reference_file avec le lien public de la vidéo, creative_generate_speech avec le texte complet et [long pause] entre les huit scènes, puis creative_execute_sandbox pour couper aux sept plus longs silences, caler chaque phrase sur sa scène et baisser la musique dessous. Un dernier nœud sandbox qui recopie la vidéo donne le lien direct à publier (valable environ une journée).
 - Sans outil vocal disponible, l'épisode sort sans voix.
 
 ## Programme
