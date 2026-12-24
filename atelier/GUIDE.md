@@ -4,7 +4,7 @@ Chaîne TikTok @cashe.co, en français. Chaque épisode montre où une marque co
 
 ## Un bon épisode
 - Vertical 1080x1920, 30 images/s, entre 62 et 70 secondes (au moins 1 minute).
-- Tout passe par le texte à l'écran, le dessin animé, la musique et les bruitages. Pas de voix.
+- Une voix off française raconte l'épisode, en plus du texte à l'écran, de la musique et des bruitages. L'épisode doit rester compréhensible sans le son.
 - Les 2 premières secondes donnent un fait surprenant, déjà lisible sur la première image.
 - 7 à 8 scènes : accroche, contexte, mécanisme, chiffres, retournement, leçon, question aux abonnés.
 - Un univers visuel ET une musique nouveaux à chaque fois. Déjà faits : affiche de diner en aplats (Costco), maquette isométrique pastel (McDonald's), affiche ancienne en deux encres avec route continue (Michelin), jeu d'arcade en pixels (Ferrari). YouTube refuse de rémunérer les vidéos en série sur le même modèle.
@@ -24,6 +24,12 @@ Chaîne TikTok @cashe.co, en français. Chaque épisode montre où une marque co
 4. Écris le son avec synth.py (voir exemples/sons.py) et crée NOM.wav.
 5. `./make.sh NOM NB_IMAGES short-XX-marque.mp4`
 6. Vérifie la durée, le volume (environ -14 LUFS) et une planche d'images du fichier final.
+
+## La voix
+- Écris voix/NOM.json : pour chaque scène, début, fin et phrase dite. Compte environ 2,5 mots par seconde.
+- Les prises (01.mp3, 02.mp3...) viennent d'un outil de synthèse vocale relié par le propriétaire, ou de sa propre voix. Garde la même voix d'un épisode à l'autre. N'imite jamais la voix d'une personne connue.
+- `python3 voix.py voix/NOM.json DOSSIER_VOIX video.mp4 sortie.mp4` cale les prises et baisse la musique dessous.
+- Sans outil vocal disponible, l'épisode sort sans voix.
 
 ## Programme
 `programme.json` liste les épisodes. `pret` : à publier, dans l'ordre. `publie` : déjà en ligne.
