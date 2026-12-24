@@ -3,10 +3,12 @@
 Chaîne TikTok @cashe.co, en français. Chaque épisode montre où une marque connue gagne vraiment son argent.
 
 ## Un bon épisode
-- Vertical 1080x1920, 30 images/s, entre 62 et 70 secondes (au moins 1 minute).
+- Vertical 1080x1920, 30 images/s. Tant que le compte a moins de 10 000 abonnés : 20 à 30 secondes, pour que les gens regardent jusqu'au bout. Au-delà : plus de 60 secondes, durée exigée pour être rémunéré.
+- Premiers résultats (24 décembre 2026) : 3 secondes regardées en moyenne sur McDonald's (66 s, sans voix). L'accroche doit donc montrer un choc visuel avant la première seconde.
+- Écris et génère la voix d'abord, puis cale chaque mot à l'écran sur elle (modèle : exemples/ferrari_court.html). Un changement de plan toutes les 2 à 4 secondes, et une dernière image qui enchaîne avec la première.
 - Une voix off française raconte l'épisode, en plus du texte à l'écran, de la musique et des bruitages. L'épisode doit rester compréhensible sans le son.
 - Les 2 premières secondes donnent un fait surprenant, déjà lisible sur la première image.
-- 7 à 8 scènes : accroche, contexte, mécanisme, chiffres, retournement, leçon, question aux abonnés.
+- En version courte, 5 à 6 plans : accroche, preuve chiffrée, secret, conséquence, question aux abonnés.
 - Un univers visuel ET une musique nouveaux à chaque fois. Déjà faits : affiche de diner en aplats (Costco), maquette isométrique pastel (McDonald's), affiche ancienne en deux encres avec route continue (Michelin), jeu d'arcade en pixels (Ferrari). YouTube refuse de rémunérer les vidéos en série sur le même modèle.
 - Le texte reste entre y=200 et y=640, et rien d'important sous y=1600 (boutons de TikTok) ni à droite de x=950.
 - Dernière scène : une question, « @cashe.co » et la source.
