@@ -1,6 +1,6 @@
 [
  {"id": 1, "marque": "Costco", "fichier": "short-01-costco.mp4", "statut": "publie", "date": "2026-12-24", "legende": "Le hot-dog qui cache un business à 300 milliards 🌭💸 Quel business on décortique après ? #business #argent #costco #entrepreneur #cashé"},
  {"id": 2, "marque": "McDonald's", "fichier": "short-02-mcdonalds.mp4", "statut": "publie", "date": "2026-12-24", "legende": "McDonald's encaisse plus de loyers que de burgers 🍔🏠 Toi, tu vends le burger ou tu loues le terrain ? A ou B 👇 #business #argent #mcdo #immobilier #cashé"},
- {"id": 3, "marque": "Michelin", "fichier": "short-03-michelin.mp4", "statut": "pret", "date": null, "legende": "Pourquoi un vendeur de pneus note les restos ⭐🚗 Tu connaissais l'histoire ? #business #michelin #marketing #histoire #cashé"},
+ {"id": 3, "marque": "Michelin", "fichier": "short-03-michelin.mp4", "statut": "publie", "date": "2026-12-24", "legende": "Pourquoi un vendeur de pneus note les restos ⭐🚗 Tu connaissais l'histoire ? Voix : elevenlabs.io #business #michelin #marketing #histoire #cashé"},
  {"id": 4, "marque": "Ferrari", "fichier": "short-04-ferrari.mp4", "statut": "pret", "date": null, "legende": "Ferrari vend moins de voitures et gagne plus d'argent 🏎️💰 Quelle marque au niveau 3 ? #business #ferrari #argent #luxe #cashé"}
 ]
